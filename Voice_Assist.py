@@ -31,6 +31,23 @@ def respond_to_command(command):
     elif "time" in command:
         now = datetime.now().strftime("%H:%M")
         speak(f"The current time is {now}")
+    elif "date" in command:
+        today = datetime.now().strftime("%B %d, %Y")
+        speak(f"Today's date is {today}")
+    elif "game" in command:
+        speak("Let us play a game! Guess a number between 1 and 10. Do you want to start?")
+        if "yes" in command:
+            import random
+            number = random.randint(1, 10)
+            speak("I have chosen a number. Try to guess it!")
+            if number in command:
+                speak("Congratulations! You guessed it right.")
+            else:
+                speak("Better luck next time!")
+        elif "no" in command:
+            speak("Alright, maybe next time.")       
+        speak("I have chosen a number. Try to guess it!")    
+                    
     elif "exit" in command or "stop" in command:
         speak("Goodbye!")
         return False
